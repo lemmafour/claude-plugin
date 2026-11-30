@@ -124,7 +124,8 @@ parts you cannot guess:
 | A callout | `:::note` … `:::` (tip, important, warning, caution, theorem, worked-example, solution, answer-key); a title: `:::tip{title="Exam tip"}` |
 | A worksheet or quiz question | `:::question{marks=1}`, the question, then options `- [ ] …` with `- [x]` on the correct one, then `:::`. Options sit 4, 2 or 1 per row to fit the column; questions are numbered and kept with their options |
 | Answer space | `::answer[]{lines=3}` inside the question (`style=box` for a box) |
-| Answers | The setting `answers`: `hide` (student copy, default), `show` (marked in place) or `end` (an answer list on the last page). Don't write answers into the student sheet |
+| A worked solution | `:::solution` … `:::` inside the question, which then needs four colons: `::::question{marks=4}` … `::::`, one more colon outside than inside |
+| Answers | The setting `answers`: `hide` (student copy, default), `show` (marked in place) or `end` (the answers, with any worked solutions, on the last page). Don't write answers into the student sheet |
 | A numbered equation | `$$ E = mc^2 $$ {#eq:energy}`, cited as `@eq:energy` |
 | Section and figure references | `# Method {#sec:method}`, `![Alt](img.png){#fig:plot}`; `@sec:method`, `@fig:plot` |
 | A figure's size | `:::figure{width=60}` … `:::` around the image (percent of the text width) |
