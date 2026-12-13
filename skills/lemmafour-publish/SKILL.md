@@ -1,6 +1,6 @@
 ---
 name: lemmafour-publish
-description: Turn Markdown into a print-quality, accessible PDF with Lemmafour. Use when the user wants a PDF (or a printable, shareable or accessible document) from notes, worksheets, answer keys, reports, papers, lecture notes, resumes, letters or memos, especially with LaTeX math, tables or code. Also use to check a document against PDF/UA-1 accessibility.
+description: Make a typeset, accessible PDF from Markdown with Lemmafour. Use when the user wants a PDF or a document to print, hand out, send or submit, such as worksheets, quizzes, tests and exams with answer keys, homework, handouts, lesson plans, lecture notes, study guides, cheat sheets, formula sheets, lab reports, reports, essays, research papers, two-column papers, resumes and CVs, cover letters, letters, memos, manuals and specifications, especially with math, equations, chemistry, tables or code. Also use to turn Markdown, Pandoc, Quarto or Obsidian notes into a PDF, to change a document's look (themes, font pairs, two or three columns, margins, paper size, contents, numbering, title page), or to check a document against PDF/UA-1 accessibility. Not for editing or filling an existing PDF, or for slides or posters.
 license: MIT
 compatibility: Needs the Lemmafour connector (https://mcp.lemmafour.com/mcp), which provides the render_pdf and validate_accessibility tools. The plugin includes it.
 ---
@@ -77,6 +77,7 @@ Leave out what the user didn't ask for; the template decides the rest.
 | `pageNumbering` | 1, i, I, a, A | free |
 | `header`, `footer` | text | free; running text on every page |
 | `theme` | classroom-clear, exam-compact, modern-report, accessible-high-contrast, minimal | free; other themes paid |
+| `themeFontPair` | classic-serif, modern-sans, editorial-pair | free; other font pairs paid |
 | `themeDensity` | compact, standard, editorial | free; compact fits more on a page |
 | `fontSize`, `lineSpacing` | 8-16 pt; 0.65 normal, 1.0 one-and-a-half, 1.5 double | paid |
 
@@ -152,6 +153,27 @@ parts you cannot guess:
   citations (use footnotes). Tabs don't line text up; use a table.
 - Keep documents under 50 pages per render (split longer ones into parts). The Markdown
   may be at most 2 MB.
+
+## Looking things up
+
+The Lemmafour Field Guide (https://lemmafour.com/guide) is the full reference: every
+element, setting and template, each shown with its Markdown and the PDF it prints. When you
+can read web pages, check the page before writing something this skill doesn't cover, and
+link the user to it when they ask how something works:
+
+- Elements: `/guide/tables`, `/guide/math`, `/guide/questions`, `/guide/callouts`,
+  `/guide/figures`, `/guide/layout` (columns and breaks), `/guide/references`; the rest are
+  in the contents at `/guide` and the A to Z index at `/guide/a-to-z`.
+- Every frontmatter setting with its values: `/guide/settings`.
+- Whole documents to start from: `/guide/worksheet`, `/guide/quiz`, `/guide/lab-report`,
+  `/guide/two-column-paper`, `/guide/lecture-notes`, `/guide/resume`.
+- What a diagnostic means and how to fix it, by its code: table codes (with `table_` in
+  them, such as `layout.table_option_unknown`) on `/guide/warnings/tables`; `math.` on
+  `/guide/warnings/math`;
+  `markdown.frontmatter`, `access.`, `theme.` and `font.` on `/guide/warnings/settings`; other
+  `layout.` codes on `/guide/warnings/layout`; `notebook.`, `project.`, `pandoc.` and other
+  imports on `/guide/warnings/imports`; the rest on `/guide/warnings/writing`. Each code is
+  an anchor on its page, as in `/guide/warnings/math#math.blank_line`.
 
 ## Accessibility (PDF/UA-1)
 
