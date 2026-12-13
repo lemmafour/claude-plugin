@@ -2,7 +2,7 @@
 name: lemmafour-publish
 description: Make a typeset, accessible PDF from Markdown with Lemmafour. Use when the user wants a PDF or a document to print, hand out, send or submit, such as worksheets, quizzes, tests and exams with answer keys, homework, handouts, lesson plans, lecture notes, study guides, cheat sheets, formula sheets, lab reports, reports, essays, research papers, two-column papers, resumes and CVs, cover letters, letters, memos, manuals and specifications, especially with math, equations, chemistry, tables or code. Also use to turn Markdown, Pandoc, Quarto or Obsidian notes into a PDF, to change a document's look (themes, font pairs, two or three columns, margins, paper size, contents, numbering, title page), or to check a document against PDF/UA-1 accessibility. Not for editing or filling an existing PDF, or for slides or posters.
 license: MIT
-compatibility: Needs the Lemmafour connector (https://mcp.lemmafour.com/mcp), which provides the render_pdf and validate_accessibility tools. The plugin includes it.
+compatibility: Needs the Lemmafour connector, which provides the render_pdf and validate_accessibility tools. The plugin includes it.
 ---
 
 # Lemmafour publish
@@ -19,12 +19,12 @@ in memory and never stored.
 3. Before rendering, re-read the Markdown against "Math that renders" below. Mistakes
    there print raw LaTeX in the PDF.
 4. Call the connector's `render_pdf` once with the Markdown and every layout wish in
-   `settings`. In a chat it shows the PDF with a Download button. In a terminal such as
-   Claude Code, which shows no preview, add `delivery: "pdf"` and give the user the
-   `downloadUrl` it returns. It signs the user in when a choice needs a Lemmafour plan.
-   Reuse the `appliedSettings` it returns when you revise. `validate_accessibility` checks
-   a document without making a file; for an accessible PDF, run it first and fix every
-   error. If `render_pdf` isn't listed, see "If the connector isn't connected".
+   `settings`. In a chat it shows the PDF with a button to save it. In a terminal such as
+   Claude Code, which shows no preview, set `delivery` to `pdf` and pass on what the result
+   gives the user for saving the PDF. It signs the user in when a choice needs a Lemmafour
+   plan. Reuse the `appliedSettings` it returns when you revise. `validate_accessibility`
+   checks a document without making a file; for an accessible PDF, run it first and fix
+   every error. If `render_pdf` isn't available, see "If the connector isn't connected".
 5. Read the result. `appliedSettings` shows the layout used and the notes any setting
    Lemmafour translated: keep the frontmatter in sync with them. If the render failed, fix
    the document using the diagnostics (below) and try again. Stop after three attempts and
@@ -36,25 +36,23 @@ in memory and never stored.
 Without `render_pdf` you can't make the PDF, so say so plainly and don't try to reach
 Lemmafour any other way. Tell the user how to connect it:
 
-- **Claude on the web, desktop or Cowork:** Customize → Plugins → Lemmafour → Connectors
-  tab, or open https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Lemmafour&connectorUrl=https%3A%2F%2Fmcp.lemmafour.com%2Fmcp
-- **Claude Code:** run `/mcp` and check that the Lemmafour server is connected.
+- **Claude on the web, desktop or Cowork:** Customize, then Plugins, then Lemmafour, then
+  its Connectors tab.
+- **Claude Code:** open the list of MCP servers and check that Lemmafour is connected.
 
-Then offer the finished Markdown. The user can also paste it into the editor at
-https://lemmafour.com/tools/markdown-to-pdf/, which makes the PDF on their device.
+Then offer the finished Markdown. The user can also paste it into the Markdown to PDF
+editor on the Lemmafour website, which makes the PDF on their device.
 
 ## Frontmatter
 
-```yaml
----
-title: Fractions practice        # required for accessible PDFs
-author: Ms Rivera
-date: 2026-10-04                 # YYYY-MM-DD; required for PDF/A profiles
-language: en                     # BCP 47 tag: en, en-GB, de, fr, ja ...
-template: assignment             # or settings.template
-pdfProfile: tagged               # or the profile argument
----
-```
+Start the document with a block like this one, between two lines of three dashes:
+
+- `title: Fractions practice` (required for accessible PDFs)
+- `author: Ms Rivera`
+- `date: 2026-10-04` (YYYY-MM-DD; required for PDF/A profiles)
+- `language: en` (a BCP 47 tag: en, en-GB, de, fr, ja ...)
+- `template: assignment` (or the `template` key of `settings`)
+- `pdfProfile: tagged` (or the `profile` argument)
 
 Always set `title` and `language`. The template prints the title, author and date at the
 top of the first page, so **don't add a `#` heading that repeats the title**. Use `#` for
@@ -93,10 +91,10 @@ Pandoc or LaTeX names (`classoption: twocolumn`, `geometry: margin=1in`, `fontsi
   `manual`, `lecture-notes`, `archival`.
 - Profiles: `tagged` (default, free), `pdf-ua-1` (accessible), `pdf-a-2u` (archival),
   `pdf-a-2a-ua-1` (both). Every profile except `tagged` is paid.
-- Free features need no account. Paid choices preview for free, and the download asks the
-  user to sign in to a Day Pass or Pro (https://lemmafour.com/pricing/). When the user has
-  no plan, set `withoutPlan: "use-free-alternative"` to make the PDF with free choices, and
-  tell the user what changed. Never pretend a paid feature was applied.
+- Free features need no account. Paid choices preview for free, and saving the PDF asks
+  the user to sign in to a Day Pass or Pro. When the user has no plan, set `withoutPlan`
+  to `use-free-alternative` to make the PDF with free choices, and tell the user what
+  changed. Never pretend a paid feature was applied.
 - Validation is always free, even for paid templates.
 
 ## Math that renders
@@ -141,14 +139,15 @@ parts you cannot guess:
   the result lists each translation in `notes`. Write the Lemmafour form when you revise.
 - For a whole Pandoc, Quarto, Obsidian or MyST file, set `markdownFlavor` to `pandoc` (or
   quarto, obsidian, myst).
-- Tables, fenced code blocks with a language, footnotes, task lists and block quotes work as
-  in GitHub Markdown.
+- Tables, fenced code with a language, footnotes, task lists and block quotes work as in
+  GitHub Markdown.
 - Images: `![A labelled number line from 0 to 1](images/line.png)`, with a relative path.
-  For a diagram you draw, send the SVG source in `assets` as `{ "path": "images/line.svg",
-  "text": "<svg ...>" }`. Never write a photo out as base64: it takes minutes. Reference it
-  by name without sending it, and the result lists it under `missingImages`. Tell the user
-  to add it in the Lemmafour editor from `openInLemmafourUrl`. Remote image URLs are not
-  fetched, and are listed the same way.
+  For a diagram you draw, send the SVG source in `assets`, as an entry with `path` set to
+  `images/line.svg` and `text` set to the SVG source. Never write a photo out as base64: it
+  takes minutes. Reference it by name without sending it, and the result lists it under
+  `missingImages`. Tell the user to add it in the Lemmafour editor, which the result's
+  Open in Lemmafour entry opens. Images from other websites are not fetched, and are
+  listed the same way.
 - Not rendered by the API: Mermaid and Vega diagrams (use an exported image), and `[@key]`
   citations (use footnotes). Tabs don't line text up; use a table.
 - Keep documents under 50 pages per render (split longer ones into parts). The Markdown
@@ -156,24 +155,20 @@ parts you cannot guess:
 
 ## Looking things up
 
-The Lemmafour Field Guide (https://lemmafour.com/guide) is the full reference: every
-element, setting and template, each shown with its Markdown and the PDF it prints. When you
-can read web pages, check the page before writing something this skill doesn't cover, and
-link the user to it when they ask how something works:
+The Lemmafour Field Guide, on the Lemmafour website, is the full reference: every element,
+setting and template, each shown with its Markdown and the PDF it prints. When you can read
+web pages, check the guide before writing something this skill doesn't cover, and point the
+user to it when they ask how something works.
 
-- Elements: `/guide/tables`, `/guide/math`, `/guide/questions`, `/guide/callouts`,
-  `/guide/figures`, `/guide/layout` (columns and breaks), `/guide/references`; the rest are
-  in the contents at `/guide` and the A to Z index at `/guide/a-to-z`.
-- Every frontmatter setting with its values: `/guide/settings`.
-- Whole documents to start from: `/guide/worksheet`, `/guide/quiz`, `/guide/lab-report`,
-  `/guide/two-column-paper`, `/guide/lecture-notes`, `/guide/resume`.
-- What a diagnostic means and how to fix it, by its code: table codes (with `table_` in
-  them, such as `layout.table_option_unknown`) on `/guide/warnings/tables`; `math.` on
-  `/guide/warnings/math`;
-  `markdown.frontmatter`, `access.`, `theme.` and `font.` on `/guide/warnings/settings`; other
-  `layout.` codes on `/guide/warnings/layout`; `notebook.`, `project.`, `pandoc.` and other
-  imports on `/guide/warnings/imports`; the rest on `/guide/warnings/writing`. Each code is
-  an anchor on its page, as in `/guide/warnings/math#math.blank_line`.
+- Its element pages: tables, math, questions, callouts, figures, layout (columns and
+  breaks) and references, with the rest in its contents and its A to Z index.
+- Its settings page lists every frontmatter setting with its values.
+- Whole documents to start from: worksheet, quiz, lab report, two-column paper, lecture
+  notes and resume.
+- Its warnings pages explain each diagnostic code and how to fix it, grouped by the code's
+  first word: table codes (with `table_` in them), math, settings (`markdown`, `access`,
+  `theme` and `font`), other layout codes, imports (`notebook`, `project`, `pandoc` and
+  other imports), and writing for the rest.
 
 ## Accessibility (PDF/UA-1)
 
@@ -189,23 +184,18 @@ checker needs:
   in one warning. Write your own where the meaning matters more than the symbols, and for
   every formula in a document in another language: `$x^2$ {alt="x squared"}` inline,
   `$$ ... $$ {alt="..."}` for display math, or `alt="..."` on an `:::equation` block;
-- descriptive link text (not "click here").
+- descriptive text for every reference to another page (not "click here").
 
 ## Reading the result
 
-`render_pdf` returns one JSON object, with the problems in `diagnostics`:
-
-```json
-{ "ok": false, "status": 422, "error": { "code": "render.failed", "message": "..." },
-  "diagnostics": [ { "severity": "error", "code": "accessibility.title_missing",
-    "message": "...", "hints": ["..."], "range": { "startLine": 3 },
-    "fix": { "frontmatter": { "key": "template", "value": "assignment" } } } ] }
-```
+`render_pdf` returns one JSON object. `ok` says whether the PDF was made; when it is false,
+`status` and `error` (with a `code` such as `render.failed` and a `message`) say why. The
+problems are in `diagnostics`, each with a `severity` (error or warning), a `code`, a
+`message`, `hints`, a `range` and sometimes a `fix`:
 
 - `range.startLine` is the line in your Markdown.
 - `fix.frontmatter` is a machine-applicable fix: set that key to that value and retry.
 - `hints` say what to change otherwise.
 - Warnings never block the PDF; mention important ones to the user.
 - `render.too_long_for_api`: split the document, or suggest opening it in the Lemmafour
-  editor (https://lemmafour.com/tools/markdown-to-pdf/), which renders up to 1,000 pages
-  on the user's device.
+  editor, which renders up to 1,000 pages on the user's device.

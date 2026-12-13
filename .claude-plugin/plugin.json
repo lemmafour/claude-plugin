@@ -1,28 +1,13 @@
 {
   "name": "lemmafour",
   "displayName": "Lemmafour",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Typeset Markdown with LaTeX math, tables and code into print-quality, accessible PDFs: worksheets, answer keys, reports, papers and resumes. The Lemmafour connector plus a skill for writing Markdown that renders right.",
-  "author": {
-    "name": "Lemmafour",
-    "email": "support@lemmafour.com",
-    "url": "https://lemmafour.com"
-  },
-  "homepage": "https://lemmafour.com/developers",
+  "author": { "name": "Lemmafour" },
   "license": "MIT",
-  "keywords": [
-    "pdf",
-    "markdown",
-    "latex",
-    "math",
-    "worksheet",
-    "accessibility",
-    "pdf-ua",
-    "typst"
-  ],
+  "keywords": ["pdf", "markdown", "latex", "math", "worksheet", "accessibility", "pdf-ua", "typst"],
   "documentationUrl": "https://lemmafour.com/developers",
   "supportUrl": "https://lemmafour.com/contact",
   "privacyPolicyUrl": "https://lemmafour.com/privacy#ai-assistants",
-  "termsOfServiceUrl": "https://lemmafour.com/terms",
-  "repository": "https://github.com/lemmafour/claude-plugin"
+  "termsOfServiceUrl": "https://lemmafour.com/terms"
 }

@@ -2,9 +2,7 @@
   "name": "lemmafour",
   "description": "The Lemmafour plugin: Markdown and LaTeX math to print-quality, accessible PDFs.",
   "owner": {
-    "name": "Lemmafour",
-    "email": "support@lemmafour.com",
-    "url": "https://lemmafour.com"
+    "name": "Lemmafour"
   },
   "plugins": [
     {
